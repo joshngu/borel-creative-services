@@ -1139,7 +1139,28 @@ h2 {
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 1rem;
+  margin-left: auto;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-social a {
+  display: inline-flex;
+  color: var(--surface-contrast);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  color: var(--accent);
+  transform: translateY(-1px);
 }
 
 @media (max-width: 900px) {
