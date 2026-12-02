@@ -109,18 +109,15 @@ export default function HomePage() {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
     const business = String(data.get("business") || "").trim();
-    const interest = String(data.get("interest") || "").trim();
-    const message = String(data.get("message") || "").trim();
-    const subject = `New inquiry from ${name || "a local business"}`;
+    const phone = String(data.get("phone") || "").trim();
+    const trade = String(data.get("trade") || "").trim();
+    const subject = `Lead pricing request from ${business || name || "a contractor"}`;
     const body = [
       `Name: ${name}`,
-      `Email: ${email}`,
       `Business: ${business}`,
-      `Interested in: ${interest}`,
-      "",
-      message,
+      `Phone: ${phone}`,
+      `Trade & service area: ${trade}`,
     ].join("\n");
 
     window.location.href = `mailto:joshuanguyen@borelcreativeservice.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -154,14 +151,14 @@ export default function HomePage() {
               className={activeId === "work" ? "active" : undefined}
               onClick={handleNavLinkClick}
             >
-              Work
+              The System
             </a>
             <a
               href="#services"
               className={activeId === "services" ? "active" : undefined}
               onClick={handleNavLinkClick}
             >
-              Services
+              How It Works
             </a>
             <a
               href="#contact"
@@ -176,7 +173,7 @@ export default function HomePage() {
               rel="noreferrer"
               onClick={handleNavLinkClick}
             >
-              Book a meeting
+              Book a Call
             </a>
           </nav>
         </div>
@@ -194,23 +191,26 @@ export default function HomePage() {
           <div className="container">
             <div className="hero-grid">
               <div className="hero-content">
-                <h1>
-                  <span className="hero-lead">BOREL CREATIVE SERVICES</span>
-                  <span className="hero-tail">
-                    Local businesses get more leads, more bookings, and faster replies.
-                  </span>
+                <h1 className="hero-title">
+                  Exclusive homeowner leads for Houston remodeling contractors.
                 </h1>
-                <a
-                  className="hero-meeting"
-                  href="https://calendar.app.google/BY7Ee6NkvKMk76Bd6"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Book a meeting
-                </a>
                 <p className="hero-meeting-note">
-                  A short look at how customers find you, contact you, and book.
+                  No monthly retainers. No shared Angi leads. You only pay for qualified
+                  leads ready for an estimate.
                 </p>
+                <div className="hero-actions">
+                  <a
+                    className="hero-meeting"
+                    href="https://calendar.app.google/BY7Ee6NkvKMk76Bd6"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Book a 20-Min Intro Call
+                  </a>
+                  <a className="hero-meeting" href="#work" onClick={handleNavLinkClick}>
+                    See case studies
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -219,55 +219,42 @@ export default function HomePage() {
         <section id="work" className="section curtain-section">
           <div className="container">
             <div className="section-head">
-              <p className="eyebrow">Work</p>
+              <p className="eyebrow">The System</p>
             </div>
             <article className="work-job">
-              <a
-                className="work-job-media"
-                href="https://www.phoduy.net/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Image
-                  src="/assets/phoduy-storefront.jpg"
-                  alt="Phở Duy Vietnamese noodle house in Houston"
-                  width={1280}
-                  height={858}
-                />
-              </a>
+              {/* TODO: replace with a real Houston remodeling ad screenshot */}
+              <div className="work-job-media work-job-placeholder">
+                Ad screenshot coming soon
+              </div>
               <div>
-                <h2 className="services-headline">Phở Duy</h2>
+                <h2 className="services-headline">Pay-per-lead for remodelers</h2>
                 <p className="work-job-place">Houston</p>
                 <dl className="work-case">
                   <div>
                     <dt>Problem</dt>
                     <dd>
-                      Menu, hours, location, and a way to call were not together on one
-                      site.
+                      Shared leads from Angi and similar sites go to several contractors at
+                      once, and homeowners go cold while you are on a job.
                     </dd>
                   </div>
                   <div>
                     <dt>What we built</dt>
                     <dd>
-                      A mobile-friendly website with the menu, food photos, hours,
-                      location, a map link, and click-to-call.
+                      Local Meta ads for flooring, bathroom, and kitchen work in your zip
+                      codes, plus a text to every homeowner within 60 seconds to confirm
+                      the project.
                     </dd>
                   </div>
                   <div>
                     <dt>Result</dt>
                     <dd>
-                      Customers can find the menu, hours, location, and phone number in
-                      one place.
+                      Verified homeowner inquiries go straight to your phone, never
+                      shared with another contractor.
                     </dd>
                   </div>
                 </dl>
-                <a
-                  className="work-job-link"
-                  href="https://www.phoduy.net/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Visit the site
+                <a className="work-job-link" href="#contact" onClick={handleNavLinkClick}>
+                  See if your area is open
                 </a>
               </div>
             </article>
@@ -277,104 +264,130 @@ export default function HomePage() {
         <section id="services" className="section section-alt curtain-section">
           <div className="container">
             <div className="section-head">
-              <p className="eyebrow">Services</p>
+              <p className="eyebrow">How It Works</p>
             </div>
             <div className="services-layout">
               <div className="services-copy">
                 <h2 className="services-headline">
-                  Technology that helps local businesses get more customers.
+                  Exclusive homeowner leads. You only pay for qualified ones.
                 </h2>
                 <p className="services-intro">
-                  Clients buy an outcome: more leads, more booked appointments, faster
-                  replies, and less work for staff. We work with local businesses,
-                  including restaurants, and package websites, marketing, and automation
-                  into three tiers.
+                  We work with Houston home remodeling contractors: flooring, bathrooms,
+                  kitchens, and full remodels. No monthly retainers, no long-term
+                  contracts, and no leads shared with competing contractors.
                 </p>
                 <div className="services-note">
-                  <p className="services-note-title">How it works</p>
-                  <ol className="how-steps">
-                    <li>We look at the business.</li>
-                    <li>We find what is being missed.</li>
-                    <li>We build the solution.</li>
-                  </ol>
                   <p className="services-note-highlight">
-                    More leads. More booked appointments. Faster replies.
+                    No monthly retainers. 100% exclusive leads. Under 60-second follow-up.
                   </p>
                 </div>
               </div>
               <div className="services-process">
-                <p className="services-process-title">Packages</p>
+                <p className="services-process-title">Lead standards</p>
                 <ol className="process-list">
                   <li>
                     <details className="process-item">
-                      <summary className="process-step-name">Launch</summary>
+                      <summary className="process-step-name">Qualified lead</summary>
                       <div className="process-step-detail">
                         <p className="service-summary">
-                          Get found online. For a new or small local business that needs
-                          a credible place for customers to land.
+                          You only pay for a lead that meets every line below.
                         </p>
                         <ul className="service-feature-list">
-                          <li>Conversion-focused website</li>
-                          <li>Mobile-friendly design</li>
-                          <li>Service pages</li>
-                          <li>Contact and quote forms</li>
-                          <li>Online ordering or booking</li>
-                          <li>Google-friendly structure</li>
-                          <li>Google Business Profile setup or optimization</li>
-                          <li>Basic analytics</li>
-                          <li>Hosting and ongoing updates available</li>
+                          <li>Verified homeowner (renters are filtered out)</li>
+                          <li>Inside your exact service area and zip codes</li>
+                          <li>Valid, reachable phone number</li>
+                          <li>
+                            A real remodel or flooring project, not small handyman repairs
+                          </li>
+                          <li>100% exclusive to your business</li>
                         </ul>
-                        <p className="service-price">Starting at $2,500</p>
                       </div>
                     </details>
                   </li>
                   <li>
                     <details className="process-item">
-                      <summary className="process-step-name">Growth</summary>
+                      <summary className="process-step-name">Pricing</summary>
                       <div className="process-step-detail">
                         <p className="service-summary">
-                          Bring in more customers. For a business that needs a steadier
-                          flow of leads, and follow-up after they inquire.
+                          Simple prepaid lead packs. No long-term contracts or monthly
+                          management retainers.
                         </p>
                         <ul className="service-feature-list">
-                          <li>Everything in Launch</li>
-                          <li>Short-form social media content</li>
-                          <li>Promotional content and product showcases</li>
-                          <li>Paid ads that send people to your site</li>
-                          <li>Local marketing</li>
-                          <li>A way to see which inquiries become customers</li>
-                          <li>Email and text follow-up</li>
-                          <li>A monthly report</li>
-                        </ul>
-                        <p className="service-price">Custom pricing</p>
-                      </div>
-                    </details>
-                  </li>
-                  <li>
-                    <details className="process-item">
-                      <summary className="process-step-name">Scale</summary>
-                      <div className="process-step-detail">
-                        <p className="service-summary">
-                          Stop missing calls and leads. For a business that loses
-                          customers when the phone is busy or nobody follows up.
-                        </p>
-                        <ul className="service-feature-list">
-                          <li>Everything in Growth</li>
-                          <li>An AI receptionist for common questions</li>
-                          <li>Answers outside busy hours</li>
-                          <li>Appointment booking</li>
-                          <li>A simple list of leads so none get lost</li>
-                          <li>Follow-up that goes out without extra staff time</li>
-                          <li>Your current tools connected, so work is not retyped</li>
-                          <li>We keep improving what is working</li>
+                          <li>Flooring</li>
+                          <li>Bathrooms</li>
+                          <li>Kitchens</li>
+                          <li>Full remodels</li>
                         </ul>
                         <p className="service-price">
-                          Custom pricing based on business needs
+                          Starting at $75 per qualified lead. Pricing varies by trade.
                         </p>
+                      </div>
+                    </details>
+                  </li>
+                  <li>
+                    <details className="process-item">
+                      <summary className="process-step-name">Websites</summary>
+                      <div className="process-step-detail">
+                        <p className="service-summary">
+                          Need a clean landing page or website for your remodeling
+                          business? We build those too.
+                        </p>
+                        <p className="service-price">Ask on your call</p>
                       </div>
                     </details>
                   </li>
                 </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="steps" className="section curtain-section">
+          <div className="container">
+            <div className="section-head">
+              <p className="eyebrow">Three Steps</p>
+            </div>
+            <div className="card-grid">
+              <article className="card">
+                <h3 className="services-headline">Job-specific local ads</h3>
+                <p>
+                  We run Meta ads for your highest-margin work, only inside the
+                  Houston-area zip codes you want.
+                </p>
+              </article>
+              <article className="card">
+                <h3 className="services-headline">60-second follow-up</h3>
+                <p>
+                  The second a homeowner asks for a quote, our system texts them to
+                  confirm the project and keeps them warm while you are on a job.
+                </p>
+              </article>
+              <article className="card">
+                <h3 className="services-headline">You quote and close</h3>
+                <p>
+                  Verified inquiries go straight to your phone. Never resold or shared.
+                </p>
+              </article>
+            </div>
+            <div className="cta-box">
+              <p className="eyebrow">Start here</p>
+              <h3 className="cta-box-title">Book a 20-minute intro call</h3>
+              <p className="cta-box-text">
+                We will check if your trade and service area are open, walk through how
+                the leads are screened, and give you lead pricing for your area.
+              </p>
+              <div className="cta-box-actions">
+                <a
+                  className="cta-box-button"
+                  href="https://calendar.app.google/BY7Ee6NkvKMk76Bd6"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Book a scoping call
+                </a>
+                <a className="contact-link" href="#contact" onClick={handleNavLinkClick}>
+                  Or send your details first
+                </a>
               </div>
             </div>
           </div>
@@ -387,14 +400,14 @@ export default function HomePage() {
             </div>
             <div className="contact-wrap">
               <div className="contact-copy">
-                <h2 className="services-headline">Tell us what your business needs.</h2>
+                <h2 className="services-headline">See if your service area is open.</h2>
                 <p className="services-intro">
-                  Borel works directly with local owners. You get a recommendation for
-                  your business, not a software package to figure out alone.
+                  We only work with a limited number of contractors per trade in each
+                  Houston area, so we are not competing against our own clients.
                 </p>
                 <p className="services-intro">
-                  Share a few details and we will follow up with the fastest way to help
-                  customers find you, reach you, and buy from you.
+                  Share your trade and service area and we will follow up with lead
+                  pricing for your area.
                 </p>
                 <p className="contact-line">
                   Prefer email?{" "}
@@ -412,36 +425,25 @@ export default function HomePage() {
                   <input type="text" name="name" autoComplete="name" required />
                 </label>
                 <label>
-                  Email
-                  <input type="email" name="email" autoComplete="email" required />
+                  Business name
+                  <input type="text" name="business" autoComplete="organization" required />
                 </label>
                 <label>
-                  Business
-                  <input type="text" name="business" autoComplete="organization" />
+                  Phone number
+                  <input type="tel" name="phone" autoComplete="tel" required />
                 </label>
                 <label>
-                  Interested in
-                  <select name="interest" required defaultValue="">
-                    <option value="" disabled>
-                      Select a package
-                    </option>
-                    <option value="Launch">Launch</option>
-                    <option value="Growth">Growth</option>
-                    <option value="Scale">Scale</option>
-                    <option value="Not sure yet">Not sure yet</option>
-                  </select>
-                </label>
-                <label>
-                  Message
-                  <textarea
-                    name="message"
-                    rows={4}
-                    placeholder="What should we know about your business?"
+                  Main trade &amp; service area
+                  <input
+                    type="text"
+                    name="trade"
+                    autoComplete="off"
+                    placeholder="Flooring & bathrooms, Sugar Land / Katy"
                     required
                   />
                 </label>
                 <button className="btn" type="submit">
-                  Send message
+                  Request lead pricing
                 </button>
               </form>
             </div>
@@ -460,7 +462,6 @@ export default function HomePage() {
             >
               joshuanguyen@borelcreativeservice.com
             </a>
-            <a href="#top">Back to top</a>
             <div className="footer-social">
               <a
                 href={INSTAGRAM_URL}

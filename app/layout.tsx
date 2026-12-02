@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "../styles.css";
 
 export const metadata: Metadata = {
-  title: "Borel Creative Services | More leads, bookings, and faster replies",
+  title: "Borel Creative Services | Exclusive Leads for Houston Remodeling Contractors",
   description:
-    "Borel Creative Services helps local businesses get more leads, more bookings, and faster replies.",
+    "Exclusive pay-per-lead homeowner inquiries for Houston flooring, bathroom, and kitchen remodelers. No monthly retainers.",
 };
 
 export default function RootLayout({
