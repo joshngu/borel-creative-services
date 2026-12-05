@@ -167,6 +167,9 @@ export default function HomePage() {
             >
               Contact
             </a>
+            <a href="/case-studies" onClick={handleNavLinkClick}>
+              Case Studies
+            </a>
             <a
               href="https://calendar.app.google/BY7Ee6NkvKMk76Bd6"
               target="_blank"
@@ -174,9 +177,6 @@ export default function HomePage() {
               onClick={handleNavLinkClick}
             >
               Book a Call
-            </a>
-            <a href="/case-studies" onClick={handleNavLinkClick}>
-              Case Studies
             </a>
           </nav>
         </div>
