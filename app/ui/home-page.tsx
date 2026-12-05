@@ -175,6 +175,9 @@ export default function HomePage() {
             >
               Book a Call
             </a>
+            <a href="/case-studies" onClick={handleNavLinkClick}>
+              Case Studies
+            </a>
           </nav>
         </div>
       </header>
