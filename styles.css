@@ -1212,6 +1212,107 @@ h2 {
   margin-bottom: 0.35rem;
 }
 
+/* About page: same tokens and pieces as the home page, laid out as an intro
+   followed by two-column sections (label + heading left, content right). */
+.about-intro {
+  padding-top: calc(var(--header-height) + clamp(2.5rem, 7vw, 5.5rem));
+  background: linear-gradient(180deg, #fff8c7 0%, #fff2a8 100%);
+}
+
+.about-title {
+  margin: 0 0 1.2rem;
+  max-width: 22ch;
+  font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.12;
+  text-transform: none;
+  color: var(--text);
+}
+
+.about-lede {
+  margin: 0 0 1.4rem;
+  max-width: 62ch;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: var(--surface-contrast);
+}
+
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-chips li {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 30%);
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.about-aside {
+  margin: 0;
+  max-width: 32ch;
+  color: var(--muted);
+}
+
+.about-body {
+  max-width: 62ch;
+  color: var(--surface-contrast);
+}
+
+.about-body p {
+  margin: 0 0 1rem;
+}
+
+.about-note {
+  margin: 1.1rem 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.9rem, 2vw, 1.3rem);
+}
+
+.about-cards .card p {
+  margin: 0;
+}
+
+.about-cards .card .services-headline {
+  margin-bottom: 0.55rem;
+  font-size: 1.05em;
+  font-weight: 400;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+
+.about-cta {
+  margin-top: 0;
+  text-align: center;
+}
+
+.about-cta .cta-box-title,
+.about-cta .cta-box-text {
+  margin-inline: auto;
+  max-width: 30ch;
+}
+
+.about-cta .cta-box-text {
+  max-width: 44ch;
+}
+
+@media (max-width: 700px) {
+  .about-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 1.2rem 0;
