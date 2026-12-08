@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import SiteFooter from "../ui/site-footer";
 import SubpageHeader from "../ui/subpage-header";
 
@@ -42,6 +43,14 @@ export default function AboutPage() {
               <p className="eyebrow">Meet the founder</p>
               <h2 className="services-headline">Joshua Nguyen</h2>
               <p className="about-aside">The person you talk to on your intro call.</p>
+              <Image
+                className="about-photo"
+                src="/assets/joshua-nguyen.jpg"
+                alt="Joshua Nguyen, founder of Borel Creative Services"
+                width={833}
+                height={1041}
+                sizes="(max-width: 900px) 70vw, 320px"
+              />
             </div>
             <div className="about-body">
               <p>
